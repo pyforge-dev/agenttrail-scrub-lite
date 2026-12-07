@@ -4,11 +4,40 @@
 
 Claude Code saves every session transcript as local JSONL under `~/.claude`, including any API key, token or `.env` value that passed through the terminal or a pasted file. agenttrail-scrub-lite helps you find those secrets with a read-only scan using only the standard library: it reports where they are and never modifies your files.
 
-Need to scan other AI coding agents, redact secrets in place, or get a per-provider rotation checklist? That is the full [AgentTrail Scrub](https://py-forge.com/products/agenttrail-scrub-ai-transcript-secret-cleaner?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite) ($99, one payment).
+Need to scan other AI coding agents, redact secrets in place, or get a per-provider rotation checklist? That is the full [AgentTrail Scrub](https://py-forge.com/products/agenttrail-scrub-ai-transcript-secret-cleaner?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite) (one-time payment, yours to keep, no subscription). A table later in this README lists what lite does and what the paid tool adds. Or get all 51 current PyForge tools and future ones with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite) ($99, one payment).
 
 - Optional `pip install`, or just download the one file. Python 3.9+ standard library only.
 - Default target: `~/.claude/projects/**/*.jsonl` (override with `--path`).
 - Masked previews only; exit code `1` when at least one secret pattern is reported.
+
+## Demo
+
+![Real terminal output of agenttrail-scrub-lite — sample JSONL, recorded 7 Dec 2026 (Europe/Rome), exit code 1.](docs/demo-output.svg)
+
+Recorded 7 Dec 2026 (Europe/Rome) on this box; real command and output, no simulated results.
+
+```console
+$ python3 agenttrail_scrub_lite.py --path sample.jsonl
+================================================================================
+                   AGENTTRAIL-SCRUB-LITE SCAN REPORT                           
+================================================================================
+Target                 : sample.jsonl
+JSONL Files Scanned    : 1
+Findings               : 1
+Secrets Reported       : 1
+--------------------------------------------------------------------------------
+Findings (1 total):
+
+1. Provider  : GitHub Personal Access / OAuth Token
+   Path      : sample.jsonl
+   Line      : 1
+   Preview   : ghp_...AAA
+   Details   : GitHub Personal Access / OAuth Token match (masked preview)
+================================================================================
+Read-only scan. No files were modified. Rotate any real credentials at the provider.
+```
+
+Exit code `1`.
 
 ## Install
 
@@ -96,7 +125,7 @@ echo $?   # 0 = no common patterns found; 1 = at least one match
 
 Use the exit code in a pre-share checklist or a local hook so you do not paste a log that still holds keys.
 
-## agenttrail-scrub-lite vs AgentTrail Scrub (redact and clean)
+## Lite vs Pro
 
 agenttrail-scrub-lite checks **Claude Code** JSONL transcripts only, with regex patterns and a text report. It is read-only.
 
@@ -110,13 +139,13 @@ agenttrail-scrub-lite checks **Claude Code** JSONL transcripts only, with regex 
 | Per-provider rotation checklist | No | Yes (`--rotation-guide`) |
 | Output | Plain text | Text or JSON (`--json`) |
 
-One-time payment, yours to keep. No subscription. Full tool: [AgentTrail Scrub](https://py-forge.com/products/agenttrail-scrub-ai-transcript-secret-cleaner?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite). Or get every PyForge tool, current and future, with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite) ($99, one payment).
+One-time payment, yours to keep. No subscription. Full tool: [AgentTrail Scrub](https://py-forge.com/products/agenttrail-scrub-ai-transcript-secret-cleaner?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite). Or get all 51 current PyForge tools and future ones with the [All-Access Pass](https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite) ($99, one payment).
 
 ## Need more?
 
 Need the full version? **AgentTrail Scrub** on PyForge: https://py-forge.com/products/agenttrail-scrub-ai-transcript-secret-cleaner?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite
 
-Or get every PyForge tool, current and future, with the All-Access Pass: https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite
+Or get all 51 current PyForge tools and future ones with the All-Access Pass ($99, one payment): https://py-forge.com/pass?utm_source=github&utm_medium=readme&utm_campaign=agenttrail-scrub-lite
 
 ## Tests
 
